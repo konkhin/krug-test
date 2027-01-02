@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#dfe1da">
+<link rel="icon" href="data:,">
+<title>Круг за кругом</title>
+<style>html,body{color:#151c1f;background:#dfe1da;margin:0}#boot{text-align:center;place-content:center;justify-items:center;gap:16px;padding:0 28px;font:600 17px/1.35 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;display:grid;position:fixed;top:0;bottom:0;left:0;right:0}#boot p{margin:0}#boot button{font:inherit;color:#fff;background:#151c1f;border:0;border-radius:14px;min-height:48px;padding:0 28px}</style>
+  <script type="module" crossorigin src="./assets/index-DK8XCxts.js"></script>
+</head>
+<body>
+<div id="app"><div id="boot">Выезжаем на старт…</div></div>
+<script>
+// Пока игра не пришла, эту страницу ведут только эти строки: медленная связь, обрыв и телефон, который игру не понимает. Просто, для самых старых.
+(function () {
+  var box = document.getElementById('boot'), said = false;
+  function say(text) {
+    if (said || !box.parentNode) return; said = true; box.innerHTML = '<p></p><button>Ещё раз</button>';
+    box.firstChild.textContent = text; box.lastChild.onclick = function () { location.reload(); };
+  }
+  var slow = setTimeout(function () { if (!said && box.parentNode) box.textContent = 'Связь медленная, ещё загружаем…'; }, 6000);
+  setTimeout(function () { say('Игра загружается слишком долго. Проверь связь и попробуй ещё раз.'); }, 45000);
+  addEventListener('error', function (e) {
+    var t = e.target; if (!box.parentNode) return;
+    if (t && t.tagName === 'SCRIPT' && /assets/.test(t.src)) { clearTimeout(slow); say('Игра не открылась. Проверь связь и попробуй ещё раз.'); }
+    else if (e.message && /SyntaxError/.test(e.message)) { clearTimeout(slow); say('Этот телефон не открывает игру. Обнови Telegram и систему телефона и попробуй ещё раз.'); }
+  }, true);
+})();
+</script>
+</body>
+</html>
